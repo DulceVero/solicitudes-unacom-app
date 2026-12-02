@@ -164,11 +164,12 @@ COLUMNAS_ESPERADAS = [
     "Rol Anterior", "Nuevo Rol", "Status"
 ]
 
+# Tablas administrativas alineadas exactamente con los campos registrados
 COLUMNAS_UTL_PNF = [
     "ID", "Fecha", "Status", "Tipo de Solicitud", "Estado Geográfico",
     "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
-    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
     "Motivo", "Detalle Motivo",
+    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
     "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Responsabilidad",
     "Profesión", "Grado Instrucción", "Entrante Correo",
     "Rol Anterior", "Nuevo Rol"
@@ -177,8 +178,8 @@ COLUMNAS_UTL_PNF = [
 COLUMNAS_FORMADOR = [
     "ID", "Fecha", "Status", "Tipo de Solicitud", "Estado Geográfico",
     "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
-    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Comuna", "Saliente SITUR",
     "Motivo", "Detalle Motivo",
+    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Comuna", "Saliente SITUR",
     "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Comuna", "Entrante SITUR",
     "Profesión", "Grado Instrucción", "Entrante Correo",
     "Rol Anterior", "Nuevo Rol"
@@ -187,10 +188,9 @@ COLUMNAS_FORMADOR = [
 COLUMNAS_CONSOLIDADO = [
     "ID", "Fecha", "Status", "Tipo Solicitante", "Tipo de Solicitud", "Estado Geográfico",
     "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
-    "Nombre de Comuna", "Código SITUR",
+    "Motivo", "Detalle Motivo",
     "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
     "Saliente Comuna", "Saliente SITUR",
-    "Motivo", "Detalle Motivo",
     "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Responsabilidad",
     "Entrante Comuna", "Entrante SITUR",
     "Profesión", "Grado Instrucción", "Entrante Correo",
@@ -228,6 +228,9 @@ def cargar_datos():
                 if col not in df.columns:
                     df[col] = "Pendiente" if col == "Status" else "N/A"
             df["Status"] = df["Status"].replace(["", "N/A", None], "Pendiente").fillna("Pendiente")
+            for col in COLUMNAS_ESPERADAS:
+                if col != "ID":
+                    df[col] = df[col].fillna("N/A").astype(str)
             df = df[COLUMNAS_ESPERADAS]
             return df.to_dict(orient="records")
         return []
@@ -978,7 +981,7 @@ def renderizar_tabla_gestionable(df_vista, columnas_visibles, key_editor):
                 options=STATUS_SOLICITUD,
                 required=True,
             ),
-            "ID": st.column_config.NumberColumn("ID", width="small"),
+            "ID": st.column_config.TextColumn("ID", width="small"),
         },
         key=key_editor
     )
