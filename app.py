@@ -50,8 +50,8 @@ st.markdown("""
         font-weight: 800 !important;
     }
 
-    /* ESTILO GENERAL PARA TODOS LOS BOTONES (Formularios, Principales y Barra Lateral / Cerrar Sesión) */
-    .stButton button,
+    /* ESTILO GENERAL PARA TODOS LOS BOTONES (Incluyendo Formularios, Principales y Barra Lateral / Cerrar Sesión) */
+    .stButton button, 
     .stFormSubmitButton button,
     div[data-testid="stSidebar"] button {
         background-color: #FFC53D !important;
@@ -61,8 +61,8 @@ st.markdown("""
         border-radius: 8px !important;
         transition: all 0.2s ease-in-out !important;
     }
-
-    .stButton button p,
+    
+    .stButton button p, 
     .stFormSubmitButton button p,
     div[data-testid="stSidebar"] button p {
         font-weight: 800 !important;
@@ -70,7 +70,7 @@ st.markdown("""
         color: #1C2833 !important;
     }
 
-    .stButton button:hover,
+    .stButton button:hover, 
     .stFormSubmitButton button:hover,
     div[data-testid="stSidebar"] button:hover {
         background-color: #FFB703 !important;
@@ -91,14 +91,6 @@ def mostrar_logo_institucional():
             unsafe_allow_html=True
         )
 
-def obtener_etiqueta_perfil(datos_usuario):
-    subtipo = datos_usuario.get("subtipo", "UTL")
-    if subtipo == "Formador":
-        return "Formadores (as) Comunales"
-    if subtipo == "UTL":
-        return "Coordinador utl"
-    return subtipo
-
 # --- LISTAS MAESTRAS ---
 ESTADOS_VENEZUELA = [
     "Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar",
@@ -115,27 +107,9 @@ TIPOS_SOLICITUD = [
     "Cambio de rol"
 ]
 
-MOTIVOS_SUSTITUCION = ["Renuncia", "Cambio de rol", "Cese", "Otro"]
+MOTIVOS_SUSTITUCION = ["Renuncia", "Cambio de rol", "Cese"]
 MOTIVOS_DESINCORPORACION = ["Renuncia", "Cese", "Otro"]
-ROLES_CAMBIO = ["Formador", "PNF", "UTL", "Formador (a) Comunal", "Especialista"]
-ROLES_ANTERIORES_COMUNAL = ["Formador (a) Comunal", "Enlace UTL", "Profesor (a) PNF", "Especialista"]
-
-RESPONSABILIDADES_UTL = [
-    "SECRETARÍA",
-    "VICERRECTORADO DE FORMACION E INVESTIGACIÓN COMUNAL",
-    "VICERRECTORADO DE DEMOCRACIA Y PARTICIPACIÓN",
-    "VICERRECTORADO DE ECONOMÍA COMUNAL",
-    "ADMINISTRATIVO"
-]
-
-RESPONSABILIDADES_LISTA = [
-    "Coordinador (a) UTL",
-    "Enlace UTL",
-    "Profesor (a) PNF",
-    "Formador (a) Comunal",
-    "Especialista",
-    "Apoyo Administrativo"
-]
+ROLES_CAMBIO = ["Formador", "PNF", "UTL"]
 
 GRADOS_INSTRUCCION = [
     "Bachiller",
@@ -149,52 +123,44 @@ GRADOS_INSTRUCCION = [
 
 STATUS_SOLICITUD = ["Pendiente", "En Revisión", "Aprobado", "Rechazado"]
 
-# Columnas unificadas en Google Sheets
+# Columnas unificadas en Google Sheets (23 columnas exactas con 'Status')
 COLUMNAS_ESPERADAS = [
     "ID", "Fecha", "Solicitante", "Cédula Solicitante",
-    "Tipo Solicitante", "Responsabilidad Solicitante", "Área de Trabajo",
-    "Nombre de Comuna", "Código SITUR",
+    "Tipo Solicitante", "Área de Trabajo", "Nombre de Comuna", "Código SITUR",
     "Tipo de Solicitud", "Estado Geográfico",
     "Saliente Nombre", "Saliente Apellido", "Saliente Cédula",
-    "Saliente Responsabilidad", "Saliente Comuna", "Saliente SITUR",
     "Motivo", "Detalle Motivo",
     "Entrante Nombre", "Entrante Apellido", "Entrante Cédula",
-    "Entrante Responsabilidad", "Entrante Comuna", "Entrante SITUR",
     "Profesión", "Grado Instrucción", "Entrante Correo",
-    "Rol Anterior", "Nuevo Rol", "Status"
+    "Nuevo Rol", "Status"
 ]
 
-# Tablas administrativas alineadas exactamente con los campos registrados
+# Columnas específicas para cada vista administrativa (con 'Status' al inicio)
 COLUMNAS_UTL_PNF = [
     "ID", "Fecha", "Status", "Tipo de Solicitud", "Estado Geográfico",
-    "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
+    "Solicitante", "Cédula Solicitante", "Área de Trabajo",
+    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula",
     "Motivo", "Detalle Motivo",
-    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
-    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Responsabilidad",
-    "Profesión", "Grado Instrucción", "Entrante Correo",
-    "Rol Anterior", "Nuevo Rol"
+    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula",
+    "Profesión", "Grado Instrucción", "Entrante Correo", "Nuevo Rol"
 ]
 
 COLUMNAS_FORMADOR = [
     "ID", "Fecha", "Status", "Tipo de Solicitud", "Estado Geográfico",
-    "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
+    "Solicitante", "Cédula Solicitante", "Nombre de Comuna", "Código SITUR",
+    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula",
     "Motivo", "Detalle Motivo",
-    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Comuna", "Saliente SITUR",
-    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Comuna", "Entrante SITUR",
-    "Profesión", "Grado Instrucción", "Entrante Correo",
-    "Rol Anterior", "Nuevo Rol"
+    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula",
+    "Profesión", "Grado Instrucción", "Entrante Correo", "Nuevo Rol"
 ]
 
 COLUMNAS_CONSOLIDADO = [
     "ID", "Fecha", "Status", "Tipo Solicitante", "Tipo de Solicitud", "Estado Geográfico",
-    "Solicitante", "Cédula Solicitante", "Responsabilidad Solicitante",
+    "Solicitante", "Cédula Solicitante", "Área de Trabajo", "Nombre de Comuna", "Código SITUR",
+    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula",
     "Motivo", "Detalle Motivo",
-    "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
-    "Saliente Comuna", "Saliente SITUR",
-    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Responsabilidad",
-    "Entrante Comuna", "Entrante SITUR",
-    "Profesión", "Grado Instrucción", "Entrante Correo",
-    "Rol Anterior", "Nuevo Rol"
+    "Entrante Nombre", "Entrante Apellido", "Entrante Cédula",
+    "Profesión", "Grado Instrucción", "Entrante Correo", "Nuevo Rol"
 ]
 
 # --- CONEXIÓN A GOOGLE SHEETS ---
@@ -211,55 +177,26 @@ def conectar_google_sheets():
     return sheet
 
 def reparar_o_inicializar_hoja(sheet):
-    """Asegura que la fila 1 tenga exactamente los encabezados esperados."""
+    """Asegura que la fila 1 tenga exactamente los 23 encabezados con 'Status'."""
     fila_1 = sheet.row_values(1)
     if not fila_1 or fila_1 != COLUMNAS_ESPERADAS:
         sheet.update("A1", [COLUMNAS_ESPERADAS])
 
 def cargar_datos():
-    """Lee los registros mapeando por nombre de encabezado real para evitar desfasajes."""
     try:
         sheet = conectar_google_sheets()
-        valores = sheet.get_all_values()
-        if not valores:
-            reparar_o_inicializar_hoja(sheet)
-            return []
-
-        encabezados_reales = [str(h).strip() for h in valores[0]]
-        filas = valores[1:]
-
-        if encabezados_reales != COLUMNAS_ESPERADAS:
-            reparar_o_inicializar_hoja(sheet)
-
-        if not filas:
-            return []
-
-        registros_normalizados = []
-        for fila in filas:
-            if not any(str(celda).strip() for celda in fila):
-                continue
-
-            fila_map = {}
-            for idx, col_real in enumerate(encabezados_reales):
-                if col_real:
-                    valor = fila[idx] if idx < len(fila) else "N/A"
-                    fila_map[col_real] = str(valor).strip() if str(valor).strip() != "" else "N/A"
-
-            # Compatibilidad con esquemas anteriores si existieran columnas previas
-            if "Responsabilidad Solicitante" not in fila_map or fila_map["Responsabilidad Solicitante"] == "N/A":
-                if "Área de Trabajo" in fila_map and fila_map["Área de Trabajo"] != "N/A":
-                    fila_map["Responsabilidad Solicitante"] = fila_map["Área de Trabajo"]
-
-            registro_final = {}
+        reparar_o_inicializar_hoja(sheet)
+        registros = sheet.get_all_records(expected_headers=COLUMNAS_ESPERADAS)
+        
+        if registros:
+            df = pd.DataFrame(registros)
             for col in COLUMNAS_ESPERADAS:
-                val = fila_map.get(col, "Pendiente" if col == "Status" else "N/A")
-                if col == "Status" and val in ["", "N/A", "None", None]:
-                    val = "Pendiente"
-                registro_final[col] = val
-
-            registros_normalizados.append(registro_final)
-
-        return registros_normalizados
+                if col not in df.columns:
+                    df[col] = "Pendiente" if col == "Status" else "N/A"
+            df["Status"] = df["Status"].replace(["", "N/A", None], "Pendiente").fillna("Pendiente")
+            df = df[COLUMNAS_ESPERADAS]
+            return df.to_dict(orient="records")
+        return []
     except Exception as e:
         st.error(f"Error al conectar con Google Sheets: {e}")
         return []
@@ -271,32 +208,18 @@ def guardar_nueva_solicitud(nueva_fila_dict):
     sheet.append_row(fila_ordenada)
 
 def actualizar_multiples_status_en_sheets(cambios_dict):
-    """Actualiza en bloque todos los Status modificados según la fila real del ID."""
+    """Actualiza en bloque todos los Status modificados en Google Sheets."""
     sheet = conectar_google_sheets()
-    valores = sheet.get_all_values()
-    if len(valores) < 2:
-        return
-
-    encabezados_reales = [str(h).strip() for h in valores[0]]
-    col_id_idx = encabezados_reales.index("ID") if "ID" in encabezados_reales else 0
-
-    if "Status" in encabezados_reales:
-        col_status_sheet = encabezados_reales.index("Status") + 1
-    else:
-        reparar_o_inicializar_hoja(sheet)
-        col_status_sheet = COLUMNAS_ESPERADAS.index("Status") + 1
-
-    mapa_filas_por_id = {}
-    for num_fila, fila in enumerate(valores[1:], start=2):
-        if col_id_idx < len(fila):
-            id_val = str(fila[col_id_idx]).strip()
-            if id_val:
-                mapa_filas_por_id[id_val] = num_fila
-
-    for sol_id, nuevo_status in cambios_dict.items():
-        fila_sheet = mapa_filas_por_id.get(str(sol_id).strip())
-        if fila_sheet:
-            sheet.update_cell(fila_sheet, col_status_sheet, nuevo_status)
+    reparar_o_inicializar_hoja(sheet)
+    registros = sheet.get_all_records(expected_headers=COLUMNAS_ESPERADAS)
+    df = pd.DataFrame(registros)
+    if not df.empty and "ID" in df.columns:
+        col_status = COLUMNAS_ESPERADAS.index("Status") + 1
+        for sol_id, nuevo_status in cambios_dict.items():
+            indices = df.index[df["ID"].astype(str) == str(sol_id)].tolist()
+            if indices:
+                fila_sheet = indices[0] + 2
+                sheet.update_cell(fila_sheet, col_status, nuevo_status)
 
 def es_correo_valido(correo):
     patron = r"^[\w\.-]+@[\w\.-]+\.\w+$"
@@ -307,30 +230,18 @@ USUARIOS = {
     "utl_user": {
         "password": "123",
         "nombre": "Usuario UTL",
-        "cedula_precargada": 0,
-        "responsabilidad_precargada": "Coordinador utl",
-        "comuna_precargada": "N/A",
-        "situr_precargado": "N/A",
         "rol": "solicitante",
         "subtipo": "UTL"
     },
     "pnf_user": {
         "password": "123",
         "nombre": "Usuario PNF",
-        "cedula_precargada": 0,
-        "responsabilidad_precargada": "Coordinador (a) UTL",
-        "comuna_precargada": "N/A",
-        "situr_precargado": "N/A",
         "rol": "solicitante",
         "subtipo": "PNF"
     },
     "formador_user": {
         "password": "123",
-        "nombre": "Usuario Formador Comunal",
-        "cedula_precargada": 0,
-        "responsabilidad_precargada": "Coordinador (a) UTL",
-        "comuna_precargada": "",
-        "situr_precargado": "",
+        "nombre": "Usuario Formador",
         "rol": "solicitante",
         "subtipo": "Formador"
     },
@@ -363,124 +274,38 @@ USUARIOS = {
 if "usuario_actual" not in st.session_state:
     st.session_state.usuario_actual = None
 
-# --- RECORDATORIOS EN ALERTA ROJA SEGÚN PERFIL Y TIPO ---
-def mostrar_recordatorio_alerta(subtipo, tipo_solicitud):
-    if subtipo == "Formador":
-        if tipo_solicitud == "Sustitución":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar comunicación de solicitud de sustitución de "
-                "Formador (a) Comunal, indicando los datos del Formador (a) Comunal: **Nombre, apellido, "
-                "cédula, comuna, código SITUR y motivo de sustitución**, dirigida a la Vicerrectora de "
-                "Formación e Investigación Comunal, **Eulalia Tabares**, con los anexos correspondientes:\n"
-                "1. Acta de postulación\n"
-                "2. Currículo\n"
-                "3. Cédula\n"
-                "4. Referencia bancaria\n"
-                "5. Ref.\n\n"
-                "📧 **Enviar solicitud al correo:** `bandradegancia2013@gmail.com`"
-            )
-        elif tipo_solicitud == "Desincorporación":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar comunicación de solicitud de desincorporación de "
-                "Formador (a) Comunal, indicando **Nombre, apellido, cédula, Comuna, Código SITUR y motivo**, "
-                "dirigida a la Vicerrectora de Formación e Investigación Comunal, **Eulalia Tabares**.\n\n"
-                "📧 **Enviar solicitud al correo:** `bandradegancia2013@gmail.com`"
-            )
-        elif tipo_solicitud == "Cambio de rol":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar comunicación de solicitud de cambio de rol, indicando "
-                "**nombre, apellido, cédula, rol anterior** (si el rol anterior era Formador (a) Comunal "
-                "indicar **nombre de Comuna y código SITUR**) y **motivo**, dirigida a la Vicerrectora de "
-                "Formación e Investigación Comunal, **Eulalia Tabares**.\n\n"
-                "📧 **Enviar solicitud al correo:** `bandradegancia2013@gmail.com`"
-            )
-    else:
-        documentos_base = (
-            "1. Currículo\n"
-            "2. Copia de cédula de identidad\n"
-            "3. Copia de RIF\n"
-            "4. Certificación bancaria\n"
-            "5. Título de último grado aprobado\n"
-            "6. Planilla de oferta de servicio\n"
-        )
-        if tipo_solicitud == "Sustitución":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Indicar documentación a enviar y enviar la comunicación de "
-                "solicitud de sustitución, indicando el motivo: **cese, renuncia u otro (especificar)**, "
-                "dirigida al Director del Despacho Rectoral, **Carlos José Guzmán**:\n"
-                f"{documentos_base}"
-                "7. Comunicación de solicitud de sustitución, indicando el motivo: cese, renuncia u otro "
-                "(especificar), dirigida al Director del Despacho Rectoral, Carlos José Guzmán.\n\n"
-                "📧 **Enviar documentación y anexos al correo:** `raquel.diaz.unacom@gmail.com`"
-            )
-        elif tipo_solicitud == "Incorporación":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar la comunicación de solicitud de incorporación con los "
-                "documentos correspondientes, dirigida al Director del Despacho Rectoral, **Carlos José Guzmán**:\n"
-                f"{documentos_base}\n"
-                "📧 **Enviar comunicación y anexos al correo:** `raquel.diaz.unacom@gmail.com`"
-            )
-        elif tipo_solicitud == "Desincorporación":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar comunicación de solicitud de desincorporación, indicando "
-                "los datos de la persona a desincorporar y el motivo, dirigida al Director del Despacho "
-                "Rectoral, **Carlos José Guzmán**.\n\n"
-                "📧 **Enviar comunicación y anexos al correo:** `raquel.diaz.unacom@gmail.com`"
-            )
-        elif tipo_solicitud == "Cambio de rol":
-            st.error(
-                "🚨 **RECORDATORIO OBLIGATORIO:** Enviar comunicación solicitando el cambio de rol, **destacando "
-                "rol anterior y nuevo rol**, dirigida al Director del Despacho Rectoral, **Carlos José Guzmán**.\n\n"
-                "📧 **Enviar comunicación y anexos al correo:** `raquel.diaz.unacom@gmail.com`"
-            )
-
-# --- FUNCIÓN AUXILIAR PARA CAMPOS DE SOLICITANTE (SIN CAMPO DE RESPONSABILIDAD) ---
-def renderizar_datos_solicitante(datos_usuario, incluir_comuna_situr=False):
+# --- FUNCIÓN AUXILIAR PARA CAMPOS DE SOLICITANTE SEGÚN PERFIL ---
+def renderizar_datos_solicitante(datos_usuario):
     st.markdown("#### Datos del Solicitante y Ubicación")
-    responsabilidad_def = datos_usuario.get("responsabilidad_precargada", "Coordinador (a) UTL")
-    cedula_def = int(datos_usuario.get("cedula_precargada", 0) or 0)
+    subtipo = datos_usuario.get("subtipo", "UTL")
+    area_trabajo = "N/A"
+    nombre_comuna = "N/A"
+    codigo_situr = "N/A"
 
     c_g1, c_g2 = st.columns(2)
     with c_g1:
         estado_vzla = st.selectbox("Estado *", ESTADOS_VENEZUELA)
         nombre_solicitante = st.text_input("Nombre y Apellido del Solicitante *", value=datos_usuario["nombre"])
     with c_g2:
-        cedula_solicitante = st.number_input(
-            "Cédula del Solicitante (Solo números) *",
-            min_value=0,
-            value=cedula_def,
-            step=1,
-            format="%d"
-        )
-        if incluir_comuna_situr:
-            nombre_comuna = st.text_input(
-                "Nombre de Comuna *",
-                value=datos_usuario.get("comuna_precargada", ""),
-                placeholder="Indique el nombre de la comuna"
-            )
-            codigo_situr = st.text_input(
-                "Código SITUR *",
-                value=datos_usuario.get("situr_precargado", ""),
-                placeholder="Ingrese el código SITUR"
-            )
+        cedula_solicitante = st.number_input("Cédula del Solicitante (Solo números) *", min_value=0, step=1, format="%d")
+        if subtipo in ["UTL", "PNF"]:
+            area_trabajo = st.text_input("Área de Trabajo *", placeholder="Escriba su área de trabajo")
         else:
-            nombre_comuna = "N/A"
-            codigo_situr = "N/A"
+            nombre_comuna = st.text_input("Nombre de Comuna *", placeholder="Indique el nombre de la comuna")
 
-    return estado_vzla, nombre_solicitante, cedula_solicitante, responsabilidad_def, nombre_comuna, codigo_situr
+    if subtipo == "Formador":
+        codigo_situr = st.text_input("Código SITUR *", placeholder="Ingrese el código SITUR")
 
-def validar_datos_solicitante(nombre_solicitante, cedula_solicitante, responsabilidad_sol, nombre_comuna, codigo_situr, incluir_comuna_situr=False):
-    base_ok = bool(
-        nombre_solicitante and nombre_solicitante.strip() and
-        responsabilidad_sol and responsabilidad_sol.strip() and
-        cedula_solicitante > 0
-    )
-    if not incluir_comuna_situr:
-        return base_ok
-    return base_ok and bool(
-        nombre_comuna and nombre_comuna.strip() and nombre_comuna != "N/A" and
-        codigo_situr and codigo_situr.strip() and codigo_situr != "N/A"
-    )
+    return estado_vzla, nombre_solicitante, cedula_solicitante, area_trabajo, nombre_comuna, codigo_situr
+
+def validar_datos_ubicacion(subtipo, area_trabajo, nombre_comuna, codigo_situr):
+    if subtipo in ["UTL", "PNF"]:
+        return bool(area_trabajo and area_trabajo.strip() and area_trabajo != "N/A")
+    else:
+        return bool(
+            nombre_comuna and nombre_comuna.strip() and nombre_comuna != "N/A" and
+            codigo_situr and codigo_situr.strip() and codigo_situr != "N/A"
+        )
 
 # --- FUNCIÓN DE LOGIN ---
 def pantalla_login():
@@ -503,510 +328,322 @@ def pantalla_login():
                 else:
                     st.error("Usuario o contraseña incorrectos.")
 
-# --- BANDEJA DE REPORTE PARA SOLICITANTES (SEGUIMIENTO DE ESTATUS) ---
-def renderizar_bandeja_solicitante(datos_usuario):
-    st.subheader("📌 Seguimiento de Mis Solicitudes y Estatus")
-    st.caption("Consulte el estatus actual de las solicitudes enviadas desde su perfil.")
-
-    col_b1, col_b2 = st.columns([4, 1])
-    with col_b2:
-        if st.button("🔄 Actualizar Estatus", key="btn_refresh_solicitante", use_container_width=True):
-            st.rerun()
-
-    registros = cargar_datos()
-    if not registros:
-        st.info("Aún no existen solicitudes registradas.")
-        return
-
-    df = pd.DataFrame(registros)
-    subtipo = datos_usuario.get("subtipo", "UTL")
-    nombre_user = datos_usuario.get("nombre", "")
-
-    df_mis = df[
-        (df["Tipo Solicitante"].astype(str).str.strip() == subtipo) |
-        (df["Solicitante"].astype(str).str.strip() == nombre_user)
-    ].copy()
-
-    if df_mis.empty:
-        st.info("No se encontraron solicitudes asociadas a su usuario todavía.")
-        return
-
-    col_f1, col_f2 = st.columns(2)
-    with col_f1:
-        filtro_st = st.selectbox("Filtrar por Estatus", ["Todos"] + STATUS_SOLICITUD, key="filtro_st_sol")
-    with col_f2:
-        filtro_tp = st.selectbox("Filtrar por Tipo de Solicitud", ["Todos"] + TIPOS_SOLICITUD, key="filtro_tp_sol")
-
-    if filtro_st != "Todos":
-        df_mis = df_mis[df_mis["Status"] == filtro_st]
-    if filtro_tp != "Todos":
-        df_mis = df_mis[df_mis["Tipo de Solicitud"] == filtro_tp]
-
-    cols_reporte = [
-        "ID", "Fecha", "Status", "Tipo de Solicitud", "Estado Geográfico",
-        "Solicitante", "Responsabilidad Solicitante", "Motivo",
-        "Saliente Nombre", "Saliente Apellido", "Saliente Cédula", "Saliente Responsabilidad",
-        "Entrante Nombre", "Entrante Apellido", "Entrante Cédula", "Entrante Responsabilidad",
-        "Rol Anterior", "Nuevo Rol"
-    ]
-    cols_disponibles = [c for c in cols_reporte if c in df_mis.columns]
-    st.dataframe(df_mis[cols_disponibles], use_container_width=True, hide_index=True)
-
-# --- VISTA 1: SOLICITANTE (FORMULARIO DINÁMICO + BANDEJA DE REPORTE) ---
+# --- VISTA 1: SOLICITANTE (FORMULARIO DINÁMICO) ---
 def vista_solicitante(datos_usuario):
     mostrar_logo_institucional()
     subtipo = datos_usuario.get("subtipo", "UTL")
-    etiqueta_perfil = obtener_etiqueta_perfil(datos_usuario)
-
     st.header("📝 Solicitud de Movimiento de Personal")
-    st.info(f"Conectado como: **{datos_usuario['nombre']}** | Perfil: **{etiqueta_perfil}**")
+    st.info(f"Conectado como: **{datos_usuario['nombre']}** | Perfil: **{subtipo}**")
 
-    tab_form, tab_estatus = st.tabs(["📝 Registrar Solicitud", "📌 Mis Solicitudes y Estatus"])
+    st.subheader("1. Seleccione el Tipo de Solicitud")
+    tipo_solicitud = st.radio(
+        "¿Qué movimiento de plantilla desea tramitar?",
+        TIPOS_SOLICITUD,
+        horizontal=True
+    )
 
-    with tab_estatus:
-        renderizar_bandeja_solicitante(datos_usuario)
+    st.markdown("---")
 
-    with tab_form:
-        st.subheader("1. Seleccione el Tipo de Solicitud")
-        tipo_solicitud = st.radio(
-            "¿Qué movimiento de plantilla desea tramitar?",
-            TIPOS_SOLICITUD,
-            horizontal=True
-        )
+    # ==========================================
+    # FORMULARIO 1: SUSTITUCIÓN
+    # ==========================================
+    if tipo_solicitud == "Sustitución":
+        st.subheader("📋 Formulario de Sustitución")
 
-        st.markdown("---")
-
-        # ==========================================
-        # FORMULARIO 1: SUSTITUCIÓN
-        # ==========================================
-        if tipo_solicitud == "Sustitución":
-            st.subheader("📋 Formulario de Sustitución")
-
-            col_m1, col_m2 = st.columns([1, 2])
-            with col_m1:
-                motivo_sust = st.selectbox("Motivo de la sustitución *", MOTIVOS_SUSTITUCION)
-            with col_m2:
-                if motivo_sust in ["Cese", "Otro"]:
-                    detalle_sust = st.text_input(
-                        f"Especifique el detalle ({motivo_sust}) *",
-                        placeholder="Indique el motivo detallado..."
-                    )
-                else:
-                    detalle_sust = "N/A"
-                    st.write("")
-                    st.caption("Si selecciona 'Cese' u 'Otro', se habilitará un campo para detallar.")
-
-            with st.form("form_sustitucion", clear_on_submit=True):
-                estado_vzla, nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol = renderizar_datos_solicitante(
-                    datos_usuario, incluir_comuna_situr=False
-                )
-
-                st.markdown("---")
-                st.markdown("#### 👤 Datos del Personal Saliente")
-                c_sal1, c_sal2, c_sal3 = st.columns(3)
-                with c_sal1:
-                    sal_nombre = st.text_input("Nombre (Saliente) *")
-                with c_sal2:
-                    sal_apellido = st.text_input("Apellido (Saliente) *")
-                with c_sal3:
-                    sal_cedula = st.number_input("Cédula (Saliente) *", min_value=0, step=1, format="%d")
-
-                if subtipo == "Formador":
-                    c_sal_f1, c_sal_f2 = st.columns(2)
-                    with c_sal_f1:
-                        sal_comuna = st.text_input("Nombre de Comuna (Saliente) *")
-                    with c_sal_f2:
-                        sal_situr = st.text_input("Código SITUR (Saliente) *")
-                    sal_resp = "Formador (a) Comunal"
-                elif subtipo == "UTL":
-                    sal_resp = st.selectbox("Responsabilidad (Saliente) *", RESPONSABILIDADES_UTL)
-                    sal_comuna = "N/A"
-                    sal_situr = "N/A"
-                else:
-                    sal_resp = st.selectbox("Responsabilidad (Saliente) *", RESPONSABILIDADES_LISTA)
-                    sal_comuna = "N/A"
-                    sal_situr = "N/A"
-
-                st.markdown("---")
-                st.markdown("#### 🆕 Datos del Personal Entrante")
-                c_ent1, c_ent2, c_ent3 = st.columns(3)
-                with c_ent1:
-                    ent_nombre = st.text_input("Nombre (Entrante) *")
-                    ent_profesion = st.text_input("Profesión *")
-                with c_ent2:
-                    ent_apellido = st.text_input("Apellido (Entrante) *")
-                    ent_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
-                with c_ent3:
-                    ent_cedula = st.number_input("Cédula (Entrante) *", min_value=0, step=1, format="%d")
-                    ent_correo = st.text_input("Correo Electrónico *", placeholder="ejemplo@correo.com")
-
-                if subtipo == "Formador":
-                    c_ent_f1, c_ent_f2 = st.columns(2)
-                    with c_ent_f1:
-                        ent_comuna = st.text_input("Nombre de Comuna (Entrante) *")
-                    with c_ent_f2:
-                        ent_situr = st.text_input("Código SITUR (Entrante) *")
-                    ent_resp = "Formador (a) Comunal"
-                elif subtipo == "UTL":
-                    ent_resp = st.selectbox("Responsabilidad (Entrante) *", RESPONSABILIDADES_UTL)
-                    ent_comuna = "N/A"
-                    ent_situr = "N/A"
-                else:
-                    ent_resp = st.selectbox("Responsabilidad (Entrante) *", RESPONSABILIDADES_LISTA)
-                    ent_comuna = "N/A"
-                    ent_situr = "N/A"
-
-                mostrar_recordatorio_alerta(subtipo, "Sustitución")
-
-                submitted = st.form_submit_button("Enviar Solicitud de Sustitución", use_container_width=True)
-
-                if submitted:
-                    sol_ok = validar_datos_solicitante(nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol, incluir_comuna_situr=False)
-                    comunal_ok = True
-                    if subtipo == "Formador":
-                        comunal_ok = all([
-                            sal_comuna.strip(), sal_situr.strip(),
-                            ent_comuna.strip(), ent_situr.strip()
-                        ])
-
-                    cedulas_validas = (cedula_sol > 0) and (sal_cedula > 0) and (ent_cedula > 0)
-                    faltan_datos = not all([
-                        sol_ok, comunal_ok,
-                        sal_nombre.strip(), sal_apellido.strip(),
-                        ent_nombre.strip(), ent_apellido.strip(), ent_profesion.strip(), ent_correo.strip()
-                    ])
-
-                    if motivo_sust in ["Cese", "Otro"] and not detalle_sust.strip():
-                        st.error(f"⚠️ Debe especificar el detalle para '{motivo_sust}' antes de enviar la solicitud.")
-                    elif faltan_datos:
-                        st.error("⚠️ Por favor complete todos los campos obligatorios marcados con (*).")
-                    elif not cedulas_validas:
-                        st.error("⚠️ Todas las cédulas deben ser mayores a 0.")
-                    elif not es_correo_valido(ent_correo):
-                        st.error("⚠️ Ingrese un correo electrónico válido (ejemplo@dominio.com).")
-                    else:
-                        with st.spinner("Registrando sustitución en Google Sheets..."):
-                            registros_actuales = cargar_datos()
-                            nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
-
-                            nueva_solicitud = {
-                                "ID": nuevo_id,
-                                "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                "Solicitante": nombre_sol.strip(),
-                                "Cédula Solicitante": int(cedula_sol),
-                                "Tipo Solicitante": subtipo,
-                                "Responsabilidad Solicitante": resp_sol.strip(),
-                                "Área de Trabajo": resp_sol.strip(),
-                                "Nombre de Comuna": sal_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Código SITUR": sal_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Tipo de Solicitud": "Sustitución",
-                                "Estado Geográfico": estado_vzla,
-                                "Saliente Nombre": sal_nombre.strip(),
-                                "Saliente Apellido": sal_apellido.strip(),
-                                "Saliente Cédula": int(sal_cedula),
-                                "Saliente Responsabilidad": sal_resp,
-                                "Saliente Comuna": sal_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Saliente SITUR": sal_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Motivo": motivo_sust,
-                                "Detalle Motivo": detalle_sust.strip() if motivo_sust in ["Cese", "Otro"] else "N/A",
-                                "Entrante Nombre": ent_nombre.strip(),
-                                "Entrante Apellido": ent_apellido.strip(),
-                                "Entrante Cédula": int(ent_cedula),
-                                "Entrante Responsabilidad": ent_resp,
-                                "Entrante Comuna": ent_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Entrante SITUR": ent_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Profesión": ent_profesion.strip(),
-                                "Grado Instrucción": ent_grado,
-                                "Entrante Correo": ent_correo.strip(),
-                                "Rol Anterior": "N/A",
-                                "Nuevo Rol": "N/A",
-                                "Status": "Pendiente"
-                            }
-                            guardar_nueva_solicitud(nueva_solicitud)
-                        st.success(f"✅ ¡Solicitud de Sustitución #{nuevo_id} registrada exitosamente!")
-
-        # ==========================================
-        # FORMULARIO 2: INCORPORACIÓN
-        # ==========================================
-        elif tipo_solicitud == "Incorporación":
-            st.subheader("📋 Formulario de Incorporación")
-
-            if subtipo == "Formador":
-                st.warning("ℹ️ Para **Formadores (as) Comunales**, el formulario de Incorporación **no aplica**.")
-                mostrar_recordatorio_alerta(subtipo, "Incorporación")
+        col_m1, col_m2 = st.columns([1, 2])
+        with col_m1:
+            motivo_sust = st.selectbox("Motivo de la sustitución *", MOTIVOS_SUSTITUCION)
+        with col_m2:
+            if motivo_sust == "Cese":
+                razon_cese = st.text_input("Especifique la razón del cese *", placeholder="Indique el motivo detallado del cese...")
             else:
-                with st.form("form_incorporacion", clear_on_submit=True):
-                    estado_vzla, nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol = renderizar_datos_solicitante(
-                        datos_usuario, incluir_comuna_situr=False
-                    )
+                razon_cese = "N/A"
+                st.write("")
+                st.caption("Si selecciona 'Cese', se habilitará un campo para detallar la razón.")
 
-                    st.markdown("---")
-                    st.markdown("#### 👤 Datos del Personal")
-                    cp1, cp2 = st.columns(2)
-                    with cp1:
-                        p_nombre = st.text_input("Nombre *")
-                        p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
-                        p_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
-                    with cp2:
-                        p_apellido = st.text_input("Apellido *")
-                        p_profesion = st.text_input("Profesión *")
-                        p_resp = st.selectbox("Responsabilidad *", RESPONSABILIDADES_LISTA)
+        with st.form("form_sustitucion", clear_on_submit=True):
+            estado_vzla, nombre_solicitante, cedula_solicitante, area_trabajo, nombre_comuna, codigo_situr = renderizar_datos_solicitante(datos_usuario)
 
-                    mostrar_recordatorio_alerta(subtipo, "Incorporación")
+            st.markdown("---")
+            st.markdown("#### 👤 Datos del Personal Saliente")
+            c_sal1, c_sal2, c_sal3 = st.columns(3)
+            with c_sal1:
+                sal_nombre = st.text_input("Nombre (Saliente) *")
+            with c_sal2:
+                sal_apellido = st.text_input("Apellido (Saliente) *")
+            with c_sal3:
+                sal_cedula = st.number_input("Cédula (Saliente) *", min_value=0, step=1, format="%d")
 
-                    submitted_inc = st.form_submit_button("Enviar Solicitud de Incorporación", use_container_width=True)
-                    if submitted_inc:
-                        sol_ok = validar_datos_solicitante(nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol, incluir_comuna_situr=False)
-                        if not all([sol_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
-                            st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
-                        elif cedula_sol <= 0 or p_cedula <= 0:
-                            st.error("⚠️ Las cédulas deben ser mayores a 0.")
-                        else:
-                            with st.spinner("Registrando incorporación en Google Sheets..."):
-                                registros_actuales = cargar_datos()
-                                nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
+            st.markdown("---")
+            st.markdown("#### 🆕 Datos del Personal Entrante")
+            c_ent1, c_ent2, c_ent3 = st.columns(3)
+            with c_ent1:
+                ent_nombre = st.text_input("Nombre (Entrante) *")
+                ent_profesion = st.text_input("Profesión *")
+            with c_ent2:
+                ent_apellido = st.text_input("Apellido (Entrante) *")
+                ent_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
+            with c_ent3:
+                ent_cedula = st.number_input("Cédula (Entrante) *", min_value=0, step=1, format="%d")
+                ent_correo = st.text_input("Correo Electrónico *", placeholder="ejemplo@correo.com")
 
-                                nueva_solicitud = {
-                                    "ID": nuevo_id,
-                                    "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                    "Solicitante": nombre_sol.strip(),
-                                    "Cédula Solicitante": int(cedula_sol),
-                                    "Tipo Solicitante": subtipo,
-                                    "Responsabilidad Solicitante": resp_sol.strip(),
-                                    "Área de Trabajo": resp_sol.strip(),
-                                    "Nombre de Comuna": "N/A",
-                                    "Código SITUR": "N/A",
-                                    "Tipo de Solicitud": "Incorporación",
-                                    "Estado Geográfico": estado_vzla,
-                                    "Saliente Nombre": "N/A",
-                                    "Saliente Apellido": "N/A",
-                                    "Saliente Cédula": "N/A",
-                                    "Saliente Responsabilidad": "N/A",
-                                    "Saliente Comuna": "N/A",
-                                    "Saliente SITUR": "N/A",
-                                    "Motivo": "Incorporación",
-                                    "Detalle Motivo": "N/A",
-                                    "Entrante Nombre": p_nombre.strip(),
-                                    "Entrante Apellido": p_apellido.strip(),
-                                    "Entrante Cédula": int(p_cedula),
-                                    "Entrante Responsabilidad": p_resp,
-                                    "Entrante Comuna": "N/A",
-                                    "Entrante SITUR": "N/A",
-                                    "Profesión": p_profesion.strip(),
-                                    "Grado Instrucción": p_grado,
-                                    "Entrante Correo": "N/A",
-                                    "Rol Anterior": "N/A",
-                                    "Nuevo Rol": "N/A",
-                                    "Status": "Pendiente"
-                                }
-                                guardar_nueva_solicitud(nueva_solicitud)
-                            st.success(f"✅ ¡Solicitud de Incorporación #{nuevo_id} enviada exitosamente!")
+            # Alerta roja llamativa para que el solicitante no pase por alto el recordatorio
+            st.error("🚨 **RECORDATORIO OBLIGATORIO:** Enviar la solicitud escrita y documentos del personal entrante")
 
-        # ==========================================
-        # FORMULARIO 3: DESINCORPORACIÓN
-        # ==========================================
-        elif tipo_solicitud == "Desincorporación":
-            st.subheader("📋 Formulario de Desincorporación")
+            submitted = st.form_submit_button("Enviar Solicitud de Sustitución", use_container_width=True)
 
-            col_d1, col_d2 = st.columns([1, 2])
-            with col_d1:
-                motivo_desinc = st.selectbox("Motivo de desincorporación *", MOTIVOS_DESINCORPORACION)
-            with col_d2:
-                if motivo_desinc in ["Cese", "Otro"]:
-                    detalle_desinc = st.text_input(f"Especifique el motivo ({motivo_desinc}) *", placeholder="Escriba el detalle aquí...")
+            if submitted:
+                ubicacion_ok = validar_datos_ubicacion(subtipo, area_trabajo, nombre_comuna, codigo_situr)
+                cedulas_validas = (cedula_solicitante > 0) and (sal_cedula > 0) and (ent_cedula > 0)
+                faltan_datos = not all([
+                    nombre_solicitante.strip(), ubicacion_ok,
+                    sal_nombre.strip(), sal_apellido.strip(),
+                    ent_nombre.strip(), ent_apellido.strip(), ent_profesion.strip(), ent_correo.strip()
+                ])
+                if motivo_sust == "Cese" and not razon_cese.strip():
+                    st.error("⚠️ Debe escribir la razón del cese antes de enviar la solicitud.")
+                elif faltan_datos:
+                    st.error("⚠️ Por favor complete todos los campos obligatorios marcados con (*).")
+                elif not cedulas_validas:
+                    st.error("⚠️ Todas las cédulas deben ser mayores a 0.")
+                elif not es_correo_valido(ent_correo):
+                    st.error("⚠️ Ingrese un correo electrónico válido (ejemplo@dominio.com).")
                 else:
-                    detalle_desinc = "N/A"
-                    st.write("")
-                    st.caption("Si selecciona 'Cese' u 'Otro', se habilitará un campo para detallar.")
+                    with st.spinner("Registrando sustitución en Google Sheets..."):
+                        registros_actuales = cargar_datos()
+                        nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
 
-            with st.form("form_desincorporacion", clear_on_submit=True):
-                estado_vzla, nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol = renderizar_datos_solicitante(
-                    datos_usuario, incluir_comuna_situr=False
-                )
+                        nueva_solicitud = {
+                            "ID": nuevo_id,
+                            "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                            "Solicitante": nombre_solicitante.strip(),
+                            "Cédula Solicitante": int(cedula_solicitante),
+                            "Tipo Solicitante": subtipo,
+                            "Área de Trabajo": area_trabajo,
+                            "Nombre de Comuna": nombre_comuna,
+                            "Código SITUR": codigo_situr,
+                            "Tipo de Solicitud": "Sustitución",
+                            "Estado Geográfico": estado_vzla,
+                            "Saliente Nombre": sal_nombre.strip(),
+                            "Saliente Apellido": sal_apellido.strip(),
+                            "Saliente Cédula": int(sal_cedula),
+                            "Motivo": motivo_sust,
+                            "Detalle Motivo": razon_cese.strip() if motivo_sust == "Cese" else "N/A",
+                            "Entrante Nombre": ent_nombre.strip(),
+                            "Entrante Apellido": ent_apellido.strip(),
+                            "Entrante Cédula": int(ent_cedula),
+                            "Profesión": ent_profesion.strip(),
+                            "Grado Instrucción": ent_grado,
+                            "Entrante Correo": ent_correo.strip(),
+                            "Nuevo Rol": "N/A",
+                            "Status": "Pendiente"
+                        }
+                        guardar_nueva_solicitud(nueva_solicitud)
+                    st.success(f"✅ ¡Solicitud de Sustitución #{nuevo_id} registrada exitosamente!")
 
-                st.markdown("---")
-                st.markdown("#### 👤 Datos del Personal")
-                cp1, cp2 = st.columns(2)
-                with cp1:
-                    p_nombre = st.text_input("Nombre *")
-                    p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
-                    p_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
-                with cp2:
-                    p_apellido = st.text_input("Apellido *")
-                    p_profesion = st.text_input("Profesión *")
-                    if subtipo == "Formador":
-                        p_resp = "Formador (a) Comunal"
-                    else:
-                        p_resp = st.selectbox("Responsabilidad *", RESPONSABILIDADES_LISTA)
+    # ==========================================
+    # FORMULARIO 2: INCORPORACIÓN
+    # ==========================================
+    elif tipo_solicitud == "Incorporación":
+        st.subheader("📋 Formulario de Incorporación")
+        with st.form("form_incorporacion", clear_on_submit=True):
+            estado_vzla, nombre_solicitante, cedula_solicitante, area_trabajo, nombre_comuna, codigo_situr = renderizar_datos_solicitante(datos_usuario)
 
-                if subtipo == "Formador":
-                    cf1, cf2 = st.columns(2)
-                    with cf1:
-                        p_comuna = st.text_input("Comuna *")
-                    with cf2:
-                        p_situr = st.text_input("Código SITUR *")
+            st.markdown("---")
+            st.markdown("#### 👤 Datos del Personal")
+            cp1, cp2 = st.columns(2)
+            with cp1:
+                p_nombre = st.text_input("Nombre *")
+                p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
+                p_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
+            with cp2:
+                p_apellido = st.text_input("Apellido *")
+                p_profesion = st.text_input("Profesión *")
+
+            submitted_inc = st.form_submit_button("Enviar Solicitud de Incorporación", use_container_width=True)
+            if submitted_inc:
+                ubicacion_ok = validar_datos_ubicacion(subtipo, area_trabajo, nombre_comuna, codigo_situr)
+                if not all([nombre_solicitante.strip(), ubicacion_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
+                    st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
+                elif cedula_solicitante <= 0 or p_cedula <= 0:
+                    st.error("⚠️ Las cédulas deben ser mayores a 0.")
                 else:
-                    p_comuna = "N/A"
-                    p_situr = "N/A"
+                    with st.spinner("Registrando incorporación en Google Sheets..."):
+                        registros_actuales = cargar_datos()
+                        nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
 
-                mostrar_recordatorio_alerta(subtipo, "Desincorporación")
+                        nueva_solicitud = {
+                            "ID": nuevo_id,
+                            "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                            "Solicitante": nombre_solicitante.strip(),
+                            "Cédula Solicitante": int(cedula_solicitante),
+                            "Tipo Solicitante": subtipo,
+                            "Área de Trabajo": area_trabajo,
+                            "Nombre de Comuna": nombre_comuna,
+                            "Código SITUR": codigo_situr,
+                            "Tipo de Solicitud": "Incorporación",
+                            "Estado Geográfico": estado_vzla,
+                            "Saliente Nombre": "N/A",
+                            "Saliente Apellido": "N/A",
+                            "Saliente Cédula": "N/A",
+                            "Motivo": "Incorporación",
+                            "Detalle Motivo": "N/A",
+                            "Entrante Nombre": p_nombre.strip(),
+                            "Entrante Apellido": p_apellido.strip(),
+                            "Entrante Cédula": int(p_cedula),
+                            "Profesión": p_profesion.strip(),
+                            "Grado Instrucción": p_grado,
+                            "Entrante Correo": "N/A",
+                            "Nuevo Rol": "N/A",
+                            "Status": "Pendiente"
+                        }
+                        guardar_nueva_solicitud(nueva_solicitud)
+                    st.success(f"✅ ¡Solicitud de Incorporación #{nuevo_id} enviada exitosamente!")
 
-                submitted_des = st.form_submit_button("Enviar Solicitud de Desincorporación", use_container_width=True)
-                if submitted_des:
-                    sol_ok = validar_datos_solicitante(nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol, incluir_comuna_situr=False)
-                    comunal_ok = True if subtipo != "Formador" else bool(p_comuna.strip() and p_situr.strip())
+    # ==========================================
+    # FORMULARIO 3: DESINCORPORACIÓN
+    # ==========================================
+    elif tipo_solicitud == "Desincorporación":
+        st.subheader("📋 Formulario de Desincorporación")
 
-                    if motivo_desinc in ["Cese", "Otro"] and not detalle_desinc.strip():
-                        st.error(f"⚠️ Debe especificar el detalle para el motivo '{motivo_desinc}'.")
-                    elif not all([sol_ok, comunal_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
-                        st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
-                    elif cedula_sol <= 0 or p_cedula <= 0:
-                        st.error("⚠️ Las cédulas deben ser mayores a 0.")
-                    else:
-                        with st.spinner("Registrando desincorporación en Google Sheets..."):
-                            registros_actuales = cargar_datos()
-                            nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
+        col_d1, col_d2 = st.columns([1, 2])
+        with col_d1:
+            motivo_desinc = st.selectbox("Motivo de desincorporación *", MOTIVOS_DESINCORPORACION)
+        with col_d2:
+            if motivo_desinc in ["Cese", "Otro"]:
+                detalle_desinc = st.text_input(f"Especifique el motivo ({motivo_desinc}) *", placeholder="Escriba el detalle aquí...")
+            else:
+                detalle_desinc = "N/A"
+                st.write("")
+                st.caption("Si selecciona 'Cese' u 'Otro', se habilitará un campo para detallar.")
 
-                            nueva_solicitud = {
-                                "ID": nuevo_id,
-                                "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                "Solicitante": nombre_sol.strip(),
-                                "Cédula Solicitante": int(cedula_sol),
-                                "Tipo Solicitante": subtipo,
-                                "Responsabilidad Solicitante": resp_sol.strip(),
-                                "Área de Trabajo": resp_sol.strip(),
-                                "Nombre de Comuna": p_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Código SITUR": p_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Tipo de Solicitud": "Desincorporación",
-                                "Estado Geográfico": estado_vzla,
-                                "Saliente Nombre": p_nombre.strip(),
-                                "Saliente Apellido": p_apellido.strip(),
-                                "Saliente Cédula": int(p_cedula),
-                                "Saliente Responsabilidad": p_resp,
-                                "Saliente Comuna": p_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Saliente SITUR": p_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Motivo": motivo_desinc,
-                                "Detalle Motivo": detalle_desinc.strip() if motivo_desinc in ["Cese", "Otro"] else "N/A",
-                                "Entrante Nombre": "N/A",
-                                "Entrante Apellido": "N/A",
-                                "Entrante Cédula": "N/A",
-                                "Entrante Responsabilidad": "N/A",
-                                "Entrante Comuna": "N/A",
-                                "Entrante SITUR": "N/A",
-                                "Profesión": p_profesion.strip(),
-                                "Grado Instrucción": p_grado,
-                                "Entrante Correo": "N/A",
-                                "Rol Anterior": "N/A",
-                                "Nuevo Rol": "N/A",
-                                "Status": "Pendiente"
-                            }
-                            guardar_nueva_solicitud(nueva_solicitud)
-                        st.success(f"✅ ¡Solicitud de Desincorporación #{nuevo_id} enviada exitosamente!")
+        with st.form("form_desincorporacion", clear_on_submit=True):
+            estado_vzla, nombre_solicitante, cedula_solicitante, area_trabajo, nombre_comuna, codigo_situr = renderizar_datos_solicitante(datos_usuario)
 
-        # ==========================================
-        # FORMULARIO 4: CAMBIO DE ROL
-        # ==========================================
-        elif tipo_solicitud == "Cambio de rol":
-            st.subheader("📋 Formulario de Cambio de Rol")
-            with st.form("form_cambio_rol", clear_on_submit=True):
-                estado_vzla, nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol = renderizar_datos_solicitante(
-                    datos_usuario, incluir_comuna_situr=False
-                )
+            st.markdown("---")
+            st.markdown("#### 👤 Datos del Personal")
+            cp1, cp2 = st.columns(2)
+            with cp1:
+                p_nombre = st.text_input("Nombre *")
+                p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
+                p_grado = st.selectbox("Grado de Instrucción *", GRADOS_INSTRUCCION)
+            with cp2:
+                p_apellido = st.text_input("Apellido *")
+                p_profesion = st.text_input("Profesión *")
 
-                st.markdown("---")
-                st.markdown("#### 👤 Datos del Personal")
-                cp1, cp2 = st.columns(2)
-                with cp1:
-                    p_nombre = st.text_input("Nombre *")
-                    p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
-                    if subtipo == "Formador":
-                        rol_anterior = st.selectbox("Rol anterior *", ROLES_ANTERIOR_COMUNAL)
-                    else:
-                        rol_anterior = st.selectbox("Rol anterior *", ROLES_CAMBIO)
-                with cp2:
-                    p_apellido = st.text_input("Apellido *")
-                    p_profesion = st.text_input("Profesión *")
-                    if subtipo == "Formador":
-                        p_resp = "Formador (a) Comunal"
-                    else:
-                        p_resp = st.selectbox("Responsabilidad *", RESPONSABILIDADES_LISTA)
-
-                if subtipo == "Formador":
-                    cf1, cf2 = st.columns(2)
-                    with cf1:
-                        p_comuna = st.text_input("Comuna *", placeholder="Indique si el rol anterior era Formador (a) Comunal")
-                    with cf2:
-                        p_situr = st.text_input("Código SITUR *", placeholder="Indique si el rol anterior era Formador (a) Comunal")
+            submitted_des = st.form_submit_button("Enviar Solicitud de Desincorporación", use_container_width=True)
+            if submitted_des:
+                ubicacion_ok = validar_datos_ubicacion(subtipo, area_trabajo, nombre_comuna, codigo_situr)
+                if motivo_desinc in ["Cese", "Otro"] and not detalle_desinc.strip():
+                    st.error(f"⚠️ Debe especificar el detalle para el motivo '{motivo_desinc}'.")
+                elif not all([nombre_solicitante.strip(), ubicacion_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
+                    st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
+                elif cedula_solicitante <= 0 or p_cedula <= 0:
+                    st.error("⚠️ Las cédulas deben ser mayores a 0.")
                 else:
-                    p_comuna = "N/A"
-                    p_situr = "N/A"
+                    with st.spinner("Registrando desincorporación en Google Sheets..."):
+                        registros_actuales = cargar_datos()
+                        nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
 
-                nuevo_rol = st.selectbox("Nuevo Rol Asignado *", ROLES_CAMBIO)
+                        nueva_solicitud = {
+                            "ID": nuevo_id,
+                            "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                            "Solicitante": nombre_solicitante.strip(),
+                            "Cédula Solicitante": int(cedula_solicitante),
+                            "Tipo Solicitante": subtipo,
+                            "Área de Trabajo": area_trabajo,
+                            "Nombre de Comuna": nombre_comuna,
+                            "Código SITUR": codigo_situr,
+                            "Tipo de Solicitud": "Desincorporación",
+                            "Estado Geográfico": estado_vzla,
+                            "Saliente Nombre": p_nombre.strip(),
+                            "Saliente Apellido": p_apellido.strip(),
+                            "Saliente Cédula": int(p_cedula),
+                            "Motivo": motivo_desinc,
+                            "Detalle Motivo": detalle_desinc.strip() if motivo_desinc in ["Cese", "Otro"] else "N/A",
+                            "Entrante Nombre": "N/A",
+                            "Entrante Apellido": "N/A",
+                            "Entrante Cédula": "N/A",
+                            "Profesión": p_profesion.strip(),
+                            "Grado Instrucción": p_grado,
+                            "Entrante Correo": "N/A",
+                            "Nuevo Rol": "N/A",
+                            "Status": "Pendiente"
+                        }
+                        guardar_nueva_solicitud(nueva_solicitud)
+                    st.success(f"✅ ¡Solicitud de Desincorporación #{nuevo_id} enviada exitosamente!")
 
-                mostrar_recordatorio_alerta(subtipo, "Cambio de rol")
+    # ==========================================
+    # FORMULARIO 4: CAMBIO DE ROL
+    # ==========================================
+    elif tipo_solicitud == "Cambio de rol":
+        st.subheader("📋 Formulario de Cambio de Rol")
+        with st.form("form_cambio_rol", clear_on_submit=True):
+            estado_vzla, nombre_solicitante, cedula_solicitante, area_trabajo, nombre_comuna, codigo_situr = renderizar_datos_solicitante(datos_usuario)
 
-                submitted_rol = st.form_submit_button("Enviar Solicitud de Cambio de Rol", use_container_width=True)
-                if submitted_rol:
-                    sol_ok = validar_datos_solicitante(nombre_sol, cedula_sol, resp_sol, comuna_sol, situr_sol, incluir_comuna_situr=False)
-                    comunal_ok = True if subtipo != "Formador" else bool(p_comuna.strip() and p_situr.strip())
+            st.markdown("---")
+            st.markdown("#### 👤 Datos del Personal")
+            cp1, cp2 = st.columns(2)
+            with cp1:
+                p_nombre = st.text_input("Nombre *")
+                p_cedula = st.number_input("Cédula (Solo números) *", min_value=0, step=1, format="%d")
+            with cp2:
+                p_apellido = st.text_input("Apellido *")
+                p_profesion = st.text_input("Profesión *")
 
-                    if not all([sol_ok, comunal_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
-                        st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
-                    elif cedula_sol <= 0 or p_cedula <= 0:
-                        st.error("⚠️ Las cédulas deben ser mayores a 0.")
-                    else:
-                        with st.spinner("Registrando cambio de rol en Google Sheets..."):
-                            registros_actuales = cargar_datos()
-                            nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
+            nuevo_rol = st.selectbox("Rol Asignado *", ROLES_CAMBIO)
 
-                            nueva_solicitud = {
-                                "ID": nuevo_id,
-                                "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                "Solicitante": nombre_sol.strip(),
-                                "Cédula Solicitante": int(cedula_sol),
-                                "Tipo Solicitante": subtipo,
-                                "Responsabilidad Solicitante": resp_sol.strip(),
-                                "Área de Trabajo": resp_sol.strip(),
-                                "Nombre de Comuna": p_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Código SITUR": p_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Tipo de Solicitud": "Cambio de rol",
-                                "Estado Geográfico": estado_vzla,
-                                "Saliente Nombre": p_nombre.strip(),
-                                "Saliente Apellido": p_apellido.strip(),
-                                "Saliente Cédula": int(p_cedula),
-                                "Saliente Responsabilidad": p_resp,
-                                "Saliente Comuna": p_comuna.strip() if subtipo == "Formador" else "N/A",
-                                "Saliente SITUR": p_situr.strip() if subtipo == "Formador" else "N/A",
-                                "Motivo": "Cambio de rol",
-                                "Detalle Motivo": "N/A",
-                                "Entrante Nombre": "N/A",
-                                "Entrante Apellido": "N/A",
-                                "Entrante Cédula": "N/A",
-                                "Entrante Responsabilidad": "N/A",
-                                "Entrante Comuna": "N/A",
-                                "Entrante SITUR": "N/A",
-                                "Profesión": p_profesion.strip(),
-                                "Grado Instrucción": "N/A",
-                                "Entrante Correo": "N/A",
-                                "Rol Anterior": rol_anterior,
-                                "Nuevo Rol": nuevo_rol,
-                                "Status": "Pendiente"
-                            }
-                            guardar_nueva_solicitud(nueva_solicitud)
-                        st.success(f"✅ ¡Solicitud de Cambio de Rol #{nuevo_id} enviada exitosamente!")
+            submitted_rol = st.form_submit_button("Enviar Solicitud de Cambio de Rol", use_container_width=True)
+            if submitted_rol:
+                ubicacion_ok = validar_datos_ubicacion(subtipo, area_trabajo, nombre_comuna, codigo_situr)
+                if not all([nombre_solicitante.strip(), ubicacion_ok, p_nombre.strip(), p_apellido.strip(), p_profesion.strip()]):
+                    st.error("⚠️ Complete todos los campos obligatorios marcados con (*).")
+                elif cedula_solicitante <= 0 or p_cedula <= 0:
+                    st.error("⚠️ Las cédulas deben ser mayores a 0.")
+                else:
+                    with st.spinner("Registrando cambio de rol en Google Sheets..."):
+                        registros_actuales = cargar_datos()
+                        nuevo_id = max([int(r["ID"]) for r in registros_actuales if str(r.get("ID", "")).isdigit()], default=0) + 1
+
+                        nueva_solicitud = {
+                            "ID": nuevo_id,
+                            "Fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                            "Solicitante": nombre_solicitante.strip(),
+                            "Cédula Solicitante": int(cedula_solicitante),
+                            "Tipo Solicitante": subtipo,
+                            "Área de Trabajo": area_trabajo,
+                            "Nombre de Comuna": nombre_comuna,
+                            "Código SITUR": codigo_situr,
+                            "Tipo de Solicitud": "Cambio de rol",
+                            "Estado Geográfico": estado_vzla,
+                            "Saliente Nombre": p_nombre.strip(),
+                            "Saliente Apellido": p_apellido.strip(),
+                            "Saliente Cédula": int(p_cedula),
+                            "Motivo": "Cambio de rol",
+                            "Detalle Motivo": "N/A",
+                            "Entrante Nombre": "N/A",
+                            "Entrante Apellido": "N/A",
+                            "Entrante Cédula": "N/A",
+                            "Profesión": p_profesion.strip(),
+                            "Grado Instrucción": "N/A",
+                            "Entrante Correo": "N/A",
+                            "Nuevo Rol": nuevo_rol,
+                            "Status": "Pendiente"
+                        }
+                        guardar_nueva_solicitud(nueva_solicitud)
+                    st.success(f"✅ ¡Solicitud de Cambio de Rol #{nuevo_id} enviada exitosamente!")
 
 # --- FUNCIÓN COMPARTIDA PARA TABLA INTERACTIVA CON st.data_editor (SOLO STATUS EDITABLE) ---
 def renderizar_tabla_gestionable(df_vista, columnas_visibles, key_editor):
     st.caption("💡 **Tip:** Haga clic en la columna **Status** de cualquier fila para cambiar su valor directamente, luego presione **💾 Guardar Cambios de Status**.")
-
-    cols_existentes = [c for c in columnas_visibles if c in df_vista.columns]
-    df_mostrar = df_vista[cols_existentes].copy().reset_index(drop=True)
-
+    
+    df_mostrar = df_vista[columnas_visibles].copy()
+    
     df_mostrar["Status"] = df_mostrar["Status"].apply(
         lambda x: x if x in STATUS_SOLICITUD else "Pendiente"
     )
 
-    columnas_bloqueadas = [col for col in cols_existentes if col != "Status"]
+    columnas_bloqueadas = [col for col in columnas_visibles if col != "Status"]
 
     df_editado = st.data_editor(
         df_mostrar,
@@ -1021,7 +658,7 @@ def renderizar_tabla_gestionable(df_vista, columnas_visibles, key_editor):
                 options=STATUS_SOLICITUD,
                 required=True,
             ),
-            "ID": st.column_config.TextColumn("ID", width="small"),
+            "ID": st.column_config.NumberColumn("ID", width="small"),
         },
         key=key_editor
     )
@@ -1045,7 +682,7 @@ def renderizar_tabla_gestionable(df_vista, columnas_visibles, key_editor):
             else:
                 st.info("No se detectaron cambios nuevos en la columna Status.")
 
-# --- VISTA 2: RESPONSABLE DE ÁREA ---
+# --- VISTA 2: RESPONSABLE DE ÁREA (BANDEJA Y GRÁFICAS EXCLUSIVAS DE SU ÁREA) ---
 def vista_responsable(datos_usuario):
     mostrar_logo_institucional()
     area_resp = datos_usuario["area_asignada"]
@@ -1060,12 +697,18 @@ def vista_responsable(datos_usuario):
             st.rerun()
 
     registros = cargar_datos()
+
     if not registros:
         st.info("Aún no existen solicitudes registradas en la hoja de Google Sheets.")
         return
 
     df_total = pd.DataFrame(registros)
-    df_area = df_total[df_total["Tipo Solicitante"].astype(str).str.strip() == area_resp].copy()
+
+    if "Tipo Solicitante" in df_total.columns:
+        df_area = df_total[df_total["Tipo Solicitante"].astype(str).str.strip() == area_resp].copy()
+    else:
+        st.warning("La base de datos aún no tiene registros clasificados por Tipo Solicitante.")
+        return
 
     if df_area.empty:
         st.warning(f"No hay solicitudes registradas para el área **{area_resp}** en este momento.")
@@ -1157,7 +800,7 @@ def vista_responsable(datos_usuario):
             )
             st.plotly_chart(fig_status, use_container_width=True)
 
-# --- VISTA 3: CONSOLIDADO GENERAL ---
+# --- VISTA 3: CONSOLIDADO GENERAL (TODAS LAS ÁREAS) ---
 def vista_consolidada(datos_usuario):
     mostrar_logo_institucional()
     col_top1, col_top2 = st.columns([4, 1])
@@ -1170,6 +813,7 @@ def vista_consolidada(datos_usuario):
             st.rerun()
 
     registros = cargar_datos()
+
     if not registros:
         st.info("Aún no existen solicitudes registradas en la hoja de Google Sheets.")
         return
@@ -1319,7 +963,7 @@ else:
         if user["rol"] in ["responsable", "consolidado"]:
             st.caption(f"Alcance: **{user['area_asignada']}**")
         else:
-            st.caption(f"Perfil: **{obtener_etiqueta_perfil(user)}**")
+            st.caption(f"Perfil: **{user.get('subtipo', '')}**")
 
         st.markdown("---")
         if st.button("🚪 Cerrar Sesión", use_container_width=True):
